@@ -1,0 +1,25 @@
+# Función módulo independiente para calcular la cantidad a pedir
+def calcular_cantidad_pedir(stock_actual, stock_minimo):
+    # Estructura de control condicional
+    if stock_actual < stock_minimo:
+        cantidad = stock_minimo - stock_actual
+    else:
+        cantidad = 0
+    return cantidad
+# Matriz de inventario con 5 artículos: [Código, Nombre, Stock actual, Stock mínimo]
+inventario = [
+    ["001", "Cuadernos", 8, 15],
+    ["002", "Lápices", 20, 12],
+    ["003", "Borradores", 3, 10],
+    ["004", "Sacapuntas", 11, 11],
+    ["005", "Marcadores", 5, 18]
+]
+# Estructura repetitiva for para recorrer TODA la matriz
+print  ("LISTADO DE ARTÍCULOS Y CANTIDAD A REABASTECER")
+for articulo in inventario:
+    codigo = articulo[0]
+    nombre = articulo[1]
+    stock_actual = articulo[2]
+    stock_minimo = articulo[3]
+    resultado_pedido = calcular_cantidad_pedir(stock_actual, stock_minimo)
+    print (f"Artículo: {nombre} → Cantidad a solicitar: {resultado_pedido}")
